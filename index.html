@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STYLE ID — Презентация проекта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090909;--panel:#171717;--panel2:#202020;--ink:#eee9df;--muted:#a6a198;--line:rgba(238,233,223,.18);--serif:'Cormorant Garamond',serif;--sans:'DM Sans',sans-serif;--ease:cubic-bezier(.2,.72,.2,1)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050505;color:var(--ink);font-family:var(--sans)}body{background:radial-gradient(ellipse at 50% 45%,#202020 0%,#090909 65%)}
+button{font:inherit;color:inherit}button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}.shell{height:100svh;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 18px 10px;gap:9px}
+.topbar{width:min(1200px,96vw);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;letter-spacing:.28em;text-transform:uppercase}.brand{font-family:var(--serif);font-size:19px;letter-spacing:.3em;color:var(--ink)}.counter{font-variant-numeric:tabular-nums}
+.book-wrap{width:min(1200px,96vw,calc((100svh - 105px)*1.58));height:min(760px,calc(100svh - 105px));perspective:2600px;position:relative;filter:drop-shadow(0 22px 48px rgba(0,0,0,.52));isolation:isolate}.book{width:100%;height:100%;position:relative;transform-style:preserve-3d}.page{position:absolute;inset:0;background:var(--bg);overflow:hidden;transform-origin:left center;backface-visibility:hidden;transform-style:preserve-3d;transition:transform 1.18s cubic-bezier(.55,.08,.22,1),filter 1.18s ease;will-change:transform,filter;border:1px solid rgba(255,255,255,.09)}.page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.32),transparent 10%,transparent 84%,rgba(0,0,0,.12));z-index:5;opacity:.72;transition:opacity 1.18s ease}.page.flipped{transform:rotateY(-180deg) translateZ(1px);filter:brightness(.72)}.page.flipped::after{opacity:1}.page-inner{height:100%;width:100%;position:relative;padding:clamp(25px,4.2vw,62px);display:flex;flex-direction:column;justify-content:center;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#514c45 transparent}.page-no{position:absolute;bottom:22px;right:28px;color:#777;font-size:9px;letter-spacing:.25em;z-index:6}.eyebrow{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}.display{font-family:var(--serif);font-weight:300;text-transform:uppercase;letter-spacing:.075em;line-height:.9;margin:0}.display.xl{font-size:clamp(64px,11vw,150px)}.display.lg{font-size:clamp(48px,7vw,92px)}.display.md{font-size:clamp(36px,5vw,64px)}.lead{font-family:var(--serif);font-size:clamp(18px,2.1vw,27px);line-height:1.35;color:#d4cec4;max-width:620px}.bodycopy{font-size:13px;line-height:1.85;color:#b9b4ac;max-width:560px}.smallcaps{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.cover{padding:0}.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.56);opacity:.83}.cover::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.48),rgba(0,0,0,.12)),linear-gradient(0deg,rgba(0,0,0,.5),transparent 55%)}.cover-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,5vw,70px)}.cover-top{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:#ddd}.cover-title{font-size:clamp(76px,15vw,190px);letter-spacing:.055em;text-align:center;text-shadow:0 5px 35px #000}.cover-sub{text-align:center;font-family:var(--serif);font-size:clamp(17px,2.5vw,30px);letter-spacing:.24em;text-transform:uppercase;line-height:1.7}.cover-bottom{display:flex;justify-content:space-between;align-items:end;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#ccc}
+.split{display:grid;grid-template-columns:1fr 1fr;height:100%;min-height:0}.split-text{padding:clamp(28px,5vw,70px);display:flex;flex-direction:column;justify-content:center}.split-image{position:relative;min-height:0;overflow:hidden}.split-image img,.full-img{width:100%;height:100%;object-fit:cover;filter:grayscale(.72) contrast(1.05);display:block}.split-image img.quiz-result-image{object-fit:contain;background:#080808;filter:none}.image-caption{position:absolute;bottom:22px;left:25px;right:25px;font-family:var(--serif);font-style:italic;font-size:19px;text-shadow:0 2px 15px #000;color:#eee}
+.manifesto{font-family:var(--serif);font-size:clamp(29px,4vw,54px);line-height:1.08;max-width:650px;font-weight:300}.manifesto em{font-style:italic;color:#c5bdb1}.rule{width:65px;height:1px;background:#a49c90;margin:26px 0}.quote{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3vw,39px);line-height:1.25;color:#e5dfd5;max-width:650px}
+.index-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 34px;margin-top:30px}.index-item{padding:17px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:40px 1fr;gap:12px}.index-item b{font-family:var(--serif);font-size:26px;font-weight:300;color:#aaa095}.index-item strong{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin-bottom:5px}.index-item span{font-size:11px;line-height:1.6;color:var(--muted)}
+.module-page{display:grid;grid-template-columns:1.02fr .98fr;height:100%;min-height:0}.module-page.reverse{grid-template-columns:.98fr 1.02fr}.module-page.reverse .module-visual{order:2}.module-visual{position:relative;min-height:0;overflow:hidden;background:#161616}.module-visual img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6) contrast(1.06);transition:transform 1.2s var(--ease),filter .8s}.page:hover .module-visual img{transform:scale(1.035);filter:grayscale(.25)}.module-copy{padding:clamp(28px,5vw,70px);display:flex;flex-direction:column;justify-content:center}.module-no{font-size:9px;letter-spacing:.3em;color:#a49b8f;margin-bottom:22px}.module-copy h2{font-family:var(--serif);font-weight:300;font-size:clamp(45px,6.5vw,84px);line-height:.9;letter-spacing:.04em;text-transform:uppercase;margin:0 0 30px}.module-copy p{font-size:12px;line-height:1.8;color:#b9b4ac;max-width:490px}.feature-list{list-style:none;padding:0;margin:18px 0 0;max-width:500px}.feature-list li{padding:12px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.55;color:#d1cbc1}.feature-list li:before{content:'—';color:#9e9589;margin-right:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:28px}.mini-card{border:1px solid var(--line);background:rgba(255,255,255,.025);min-height:125px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}.mini-card .n{font-family:var(--serif);font-size:31px;color:#a69e92}.mini-card strong{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}.mini-card span{font-size:10px;line-height:1.5;color:var(--muted)}
+.palette{display:flex;gap:12px;margin:26px 0 12px}.swatch{flex:1;min-width:0}.swatch-color{height:74px;border:1px solid rgba(255,255,255,.16)}.swatch label{display:block;margin-top:8px;font-size:8px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}.swatch code{font-size:8px;color:#777}
+.end-title{font-family:var(--serif);font-size:clamp(66px,8.5vw,132px);line-height:.78;letter-spacing:.045em;color:var(--ink);font-weight:300;text-transform:uppercase}.end-title em{font-weight:300;color:#aaa196}.final-inner{background:radial-gradient(ellipse at 76% 45%,#252525 0%,#111 42%,#090909 76%);padding:clamp(28px,4.8vw,66px)}.final-top,.final-bottom{display:flex;justify-content:space-between;gap:16px;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:#8f8980}.final-main{display:grid;grid-template-columns:1fr minmax(170px,245px);gap:clamp(22px,5vw,70px);align-items:center;flex:1}.final-copy{padding:28px 0}.final-url{margin-top:28px}.final-qr-wrap{justify-self:center;width:100%;max-width:245px}.qr-box{background:#f0ece4;padding:12px;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 18px 45px rgba(0,0,0,.28)}.qr-box img{width:100%;height:100%;object-fit:contain;display:block}.qr-caption{text-align:center;font-size:8px;letter-spacing:.3em;color:#aaa196;margin:17px 0 0}.final-bottom{padding-top:18px;border-top:1px solid var(--line)}
+.controls{width:min(1200px,96vw,calc((100svh - 105px)*1.58));display:flex;justify-content:center;align-items:center;gap:17px}.counter{font-size:9px;letter-spacing:.18em;color:#777;font-variant-numeric:tabular-nums;min-width:48px;text-align:center}.navbtn{border:1px solid rgba(238,233,223,.2);background:rgba(255,255,255,.025);width:31px;height:31px;border-radius:50%;cursor:pointer;display:grid;place-items:center;font-family:var(--serif);font-size:23px;line-height:1;transition:background .3s,border-color .3s,color .3s,transform .3s}.navbtn:hover{background:var(--ink);border-color:var(--ink);color:#111;transform:scale(1.06)}.navbtn:disabled{opacity:.22;cursor:default;transform:none}.progress{height:1px;background:#333;width:min(280px,32vw);position:relative}.progress span{position:absolute;left:0;top:0;height:1px;background:#e8e1d6;transition:width .5s ease}
+@media(max-width:760px){
+ .shell{padding:9px 8px 8px;gap:8px}.topbar{width:100%;font-size:8px}.brand{font-size:16px}.book-wrap{width:100%;height:calc(100svh - 95px);perspective:1800px}.controls{width:100%;gap:12px}.page-inner{padding:20px 17px}.split,.module-page,.module-page.reverse{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.split-image{grid-row:1;min-height:0}.split-text{grid-row:2;padding:18px 19px;overflow-y:auto}.module-page.reverse .module-visual{order:0}.module-copy{padding:18px 19px;overflow-y:auto;justify-content:center}.module-copy h2{font-size:clamp(34px,8vw,46px);margin-bottom:12px}.module-copy p,.feature-list li{font-size:10px}.module-no{margin-bottom:12px}.feature-list{margin-top:10px}.feature-list li{padding:8px 0}.module-visual{min-height:0}.display.xl{font-size:clamp(58px,15vw,80px)}.display.lg{font-size:clamp(42px,11vw,56px)}.display.md{font-size:clamp(31px,8vw,44px)}.index-grid{gap:0 12px;margin-top:12px}.index-item{padding:9px 0;grid-template-columns:25px 1fr}.index-item b{font-size:19px}.index-item strong{font-size:8px}.index-item span{font-size:8px}.cards{gap:6px;margin-top:12px}.mini-card{padding:9px;min-height:92px}.mini-card .n{font-size:21px}.mini-card strong{font-size:8px}.mini-card span{font-size:8px}.palette{gap:6px}.swatch-color{height:44px}.swatch label,.swatch code{font-size:6px}.cover-content{padding:22px}.cover-title{font-size:clamp(54px,14vw,76px)}.cover-sub{font-size:clamp(13px,3.8vw,17px)}.bodycopy{font-size:10px}.lead{font-size:clamp(16px,4.5vw,20px)}.final-inner{padding:22px 19px}.final-main{grid-template-columns:1fr minmax(112px,34%);gap:12px}.end-title{font-size:clamp(47px,12vw,76px)}.final-top,.final-bottom{font-size:6px;letter-spacing:.13em}.final-qr-wrap{max-width:100%}.qr-box{padding:7px}.qr-caption{font-size:6px;letter-spacing:.18em;margin-top:10px}.final-bottom{padding-top:12px}.final-copy{padding:15px 0}.final-url{margin-top:17px}.counter{font-size:8px}.navbtn{width:29px;height:29px;font-size:21px}.progress{width:30vw;margin:0}
+}
+@media(max-height:760px) and (min-width:761px){
+ .shell{padding:6px 12px;gap:5px}.topbar{font-size:8px}.brand{font-size:16px}.book-wrap{height:calc(100svh - 82px);width:min(1200px,96vw,calc((100svh - 82px)*1.58))}.controls{width:min(1200px,96vw,calc((100svh - 82px)*1.58));gap:12px}.page-inner{padding:clamp(18px,3vw,38px)}.module-copy{padding:clamp(18px,3vw,38px)}.module-copy h2{font-size:clamp(38px,5.2vw,66px);margin-bottom:18px}.module-copy p,.feature-list li{font-size:10px}.feature-list{margin-top:10px}.feature-list li{padding:8px 0}.eyebrow{margin-bottom:12px}.lead{font-size:clamp(16px,1.8vw,22px)}.bodycopy{font-size:11px}.final-inner{padding:30px 42px}.end-title{font-size:clamp(58px,7vw,100px)}
+}
+@media(prefers-reduced-motion:reduce){.page,.page::after{transition:none}.module-visual img{transition:none}}
+
+/* Полноэкранный режим показа: без кнопок, прокрутки и эффекта переворота */
+html,body{width:100%;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
+.shell{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;min-height:0;padding:0;margin:0;display:block;overflow:hidden}
+.topbar,.controls{display:none!important}
+.book-wrap{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;perspective:none;filter:none;overflow:hidden}
+.book{position:absolute;inset:0;width:100%;height:100%;transform:none;transform-style:flat;overflow:hidden}
+.page{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(2.2vw) scale(.992);transform-origin:center center;backface-visibility:visible;transform-style:flat;filter:none!important;transition:opacity .42s ease,transform .58s cubic-bezier(.22,.72,.2,1),visibility .42s;will-change:opacity,transform}
+.page::after{display:none}
+.page.flipped{transform:none;filter:none}
+.page.active{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(0) scale(1);z-index:20!important}
+.page-inner{overflow:hidden;overscroll-behavior:none}
+.page-no{bottom:clamp(10px,2.1vh,22px);right:clamp(14px,2.4vw,30px);font-size:clamp(7px,.65vw,9px)}
+/* Ajuste de composición para que cada diapositiva quepa en una sola pantalla */
+.split,.module-page,.module-page.reverse{height:100%;min-height:0;max-height:100%;overflow:hidden}
+.split-text,.module-copy{min-height:0;overflow:hidden}
+.module-copy{padding:clamp(22px,4vw,62px)}
+.module-copy h2{font-size:clamp(35px,5.6vw,78px);margin-bottom:clamp(12px,2.4vh,26px)}
+.module-copy p{font-size:clamp(10px,.95vw,13px);line-height:1.65}
+.feature-list{margin-top:clamp(8px,1.8vh,18px)}
+.feature-list li{padding:clamp(7px,1.35vh,12px) 0;font-size:clamp(10px,.9vw,12px);line-height:1.45}
+.module-no{margin-bottom:clamp(10px,2vh,20px)}
+.page-inner{padding:clamp(22px,4.2vw,62px)}
+.eyebrow{font-size:clamp(8px,.72vw,10px);margin-bottom:clamp(10px,2vh,20px)}
+.bodycopy{font-size:clamp(10px,.95vw,13px);line-height:1.7}
+.lead{font-size:clamp(17px,2vw,26px);line-height:1.28}
+.index-grid{margin-top:clamp(14px,2.8vh,28px)}
+.index-item{padding:clamp(8px,1.5vh,15px) 0}
+.index-item span{font-size:clamp(9px,.8vw,11px)}
+.cards{margin-top:clamp(14px,2.8vh,28px)}
+.mini-card{min-height:0;padding:clamp(12px,1.8vw,18px)}
+.palette{margin:clamp(12px,2.2vh,24px) 0 8px}
+.swatch-color{height:clamp(38px,8vh,74px)}
+.cover-content{padding:clamp(24px,5vw,70px)}
+.cover-title{font-size:clamp(64px,12vw,178px)}
+.cover-sub{font-size:clamp(15px,2.1vw,28px)}
+.final-inner{padding:clamp(24px,4.8vw,66px)}
+.end-title{font-size:clamp(58px,9vw,128px)}
+.final-main{min-height:0}
+.final-qr-wrap{max-width:min(23vw,245px)}
+.qr-box{padding:clamp(7px,1vw,12px)}
+/* Небольшие экраны и ноутбуки с невысоким дисплеем */
+@media (max-width:900px){
+ .split,.module-page,.module-page.reverse{grid-template-columns: minmax(0, .92fr) minmax(0,1.08fr)}
+ .module-page.reverse .module-visual{order:0}
+ .split-text,.module-copy{padding:clamp(16px,3vw,30px)}
+ .module-copy h2{font-size:clamp(30px,5vw,54px)}
+ .display.lg{font-size:clamp(38px,6.5vw,66px)}
+ .display.md{font-size:clamp(30px,5vw,48px)}
+ .index-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+ .index-item{grid-template-columns:28px 1fr;gap:8px}
+ .index-item b{font-size:21px}
+ .index-item strong{font-size:9px}
+ .index-item span{font-size:9px}
+ .cards{gap:8px}
+ .mini-card{padding:10px}
+ .mini-card strong{font-size:9px}
+ .mini-card span{font-size:9px}
+ .final-main{grid-template-columns:1fr minmax(115px,25%);gap:20px}
+}
+@media (max-height:700px){
+ .page-inner{padding:clamp(15px,2.8vh,28px) clamp(20px,3.2vw,48px)}
+ .module-copy{padding:clamp(14px,2.5vh,25px) clamp(18px,3vw,42px)}
+ .module-copy h2{font-size:clamp(30px,4.5vw,62px);margin-bottom:10px}
+ .module-copy p{font-size:10px;line-height:1.5}
+ .feature-list{margin-top:7px}
+ .feature-list li{padding:6px 0;font-size:10px}
+ .module-no{margin-bottom:8px}
+ .eyebrow{margin-bottom:8px}
+ .lead{font-size:clamp(15px,1.7vw,21px)}
+ .index-item{padding:7px 0}
+ .index-item span{font-size:9px}
+ .cards{margin-top:12px}
+ .mini-card{padding:9px}
+ .final-inner{padding:22px 34px}
+ .end-title{font-size:clamp(52px,7vw,88px)}
+}
+@media (max-width:600px){
+ .split,.module-page,.module-page.reverse{grid-template-columns:38% 62%}
+ .split-text,.module-copy{padding:12px 13px}
+ .module-copy h2{font-size:clamp(23px,6vw,36px);margin-bottom:8px}
+ .module-copy p,.feature-list li{font-size:clamp(8px,2.1vw,10px);line-height:1.35}
+ .feature-list li{padding:5px 0}
+ .module-no,.eyebrow{font-size:7px;letter-spacing:.18em}
+ .display.lg{font-size:clamp(30px,7vw,42px)}
+ .display.md{font-size:clamp(24px,6vw,34px)}
+ .lead{font-size:clamp(13px,3.4vw,17px)}
+ .bodycopy{font-size:8px;line-height:1.45}
+ .index-item{grid-template-columns:20px 1fr;gap:5px;padding:6px 0}
+ .index-item b{font-size:15px}
+ .index-item strong{font-size:7px}
+ .index-item span{font-size:7px;line-height:1.3}
+ .cards{gap:5px}
+ .mini-card{padding:7px}
+ .mini-card .n{font-size:16px}
+ .mini-card strong,.mini-card span{font-size:7px}
+ .palette{gap:5px}
+ .swatch-color{height:34px}
+ .swatch label,.swatch code{font-size:6px}
+ .final-main{grid-template-columns:1fr 30%;gap:8px}
+ .end-title{font-size:clamp(40px,11vw,62px)}
+ .final-qr-wrap{max-width:100%}
+ .final-top,.final-bottom{font-size:6px;letter-spacing:.08em}
+ .final-copy{padding:5px 0}
+ .final-inner{padding:17px 14px}
+ .cover-content{padding:18px}
+ .cover-title{font-size:clamp(50px,14vw,76px)}
+ .cover-sub{font-size:clamp(11px,3vw,16px);letter-spacing:.12em}
+}
+@media (prefers-reduced-motion:reduce){.page{transition:none}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  
+  <main class="book-wrap" aria-label="Презентация Style ID">
+    <div class="book" id="book">
+      <!-- 01 COVER -->
+      <section class="page" data-page="1" style="z-index:15">
+        <div class="page-inner cover">
+          <img class="cover-img" src="img/screens/01-home.png" alt="Главная страница Style ID">
+          <div class="cover-content">
+            <div class="cover-top"><span>ПЛАТФОРМА О МОДЕ</span><span>ВЫПУСК № 001 · 2026</span></div>
+            <div><h1 class="display cover-title">STYLE ID</h1><div class="cover-sub">Изучай моду. Находи вдохновение.<br>Экспериментируй со своим стилем.</div></div>
+            <div class="cover-bottom"><span>Дмитриева Евгения · ИСр24-1</span><span>← →  ПЕРЕЛИСТЫВАНИЕ С КЛАВИАТУРЫ</span></div>
+          </div>
+        </div><span class="page-no">01</span>
+      </section>
+      <!-- 02 IDEA -->
+      <section class="page" data-page="2" style="z-index:14">
+        <div class="split">
+          <div class="split-text"><p class="eyebrow">01 / Идея проекта</p><h2 class="manifesto">Мода начинается не с покупок.<br><em>Она начинается с интереса.</em></h2><div class="rule"></div><p class="bodycopy">STYLE ID — цифровое пространство для изучения моды, развития насмотренности и самостоятельного поиска собственного стиля. Здесь можно читать, исследовать, вдохновляться и применять новые идеи на практике.</p><p class="quote" style="margin-top:24px">«Не готовые правила, а пространство для собственного открытия».</p></div>
+          <div class="split-image"><img src="img/screens/01-home.png" alt="Главная страница сайта"><div class="image-caption">Пространство для поиска собственного взгляда.</div></div>
+        </div><span class="page-no">02</span>
+      </section>
+      <!-- 03 CONTENT MAP -->
+      <section class="page" data-page="3" style="z-index:13"><div class="page-inner">
+        <p class="eyebrow">02 / Что внутри Style ID</p><h2 class="display lg">Больше, чем<br>сайт о моде</h2><p class="lead" style="margin:20px 0 0">Платформа объединяет чтение и исследование моды с инструментами для экспериментов над собственным гардеробом.</p>
+        <div class="index-grid">
+          <div class="index-item"><b>01</b><div><strong>Explore</strong><span>Дизайнеры, модные дома, история и индустрия.</span></div></div>
+          <div class="index-item"><b>02</b><div><strong>Inspirations</strong><span>Кино, сериалы, музыка, эстетики и визуальные подборки.</span></div></div>
+          <div class="index-item"><b>03</b><div><strong>Гардероб</strong><span>Цифровая организация собственных вещей.</span></div></div>
+          <div class="index-item"><b>04</b><div><strong>Конструктор образов</strong><span>Создание сочетаний из своего гардероба.</span></div></div>
+          <div class="index-item"><b>05</b><div><strong>Квиз о предпочтениях</strong><span>Дополнительная подсказка о близких эстетиках.</span></div></div>
+          <div class="index-item"><b>06</b><div><strong>Избранное</strong><span>Личная коллекция сохранённых материалов.</span></div></div>
+        </div><p class="smallcaps" style="margin-top:28px">Читай · Исследуй · Сохраняй · Создавай</p>
+      </div><span class="page-no">03</span></section>
+      <!-- 04 EXPLORE -->
+      <section class="page" data-page="4" style="z-index:12"><div class="module-page">
+        <div class="module-visual"><img src="img/screens/explor4.png" alt="Раздел Explore"></div>
+        <div class="module-copy"><div class="module-no">03 / ОСНОВНОЙ РАЗДЕЛ</div><h2>Explore</h2><p>Раздел для тех, кто хочет глубже познакомиться с миром моды — его историей, людьми и идеями, которые формируют индустрию.</p><ul class="feature-list"><li>Истории известных дизайнеров и их творческого пути.</li><li>История и наследие модных домов.</li><li>Знаковые коллекции, события и факты из индустрии.</li><li>Статьи, которые помогают лучше понимать контекст моды.</li></ul><p class="smallcaps" style="margin-top:25px">Истории, стоящие за модой.</p></div>
+      </div><span class="page-no">04</span></section>
+      <!-- 05 INSPIRATIONS -->
+      <section class="page" data-page="5" style="z-index:11"><div class="module-page reverse">
+        <div class="module-visual"><img src="img/screens/10-inspiration.png" alt="Раздел Inspirations"></div>
+        <div class="module-copy"><div class="module-no">04 / РАЗДЕЛ ВДОХНОВЕНИЯ</div><h2>Inspirations</h2><p>Пространство визуальных ассоциаций и культурных источников, которые влияют на наше восприятие стиля.</p><ul class="feature-list"><li>Подборки по эстетикам и стилевым направлениям.</li><li>Статьи о фильмах и сериалах, их атмосфере и визуальном языке.</li><li>Музыканты, их сценические образы и влияние на моду.</li><li>Музыкальные, визуальные и культурные референсы.</li></ul><p class="smallcaps" style="margin-top:25px">Вдохновение в культуре.</p></div>
+      </div><span class="page-no">05</span></section>
+      <!-- 06 INSPIRATION DETAIL -->
+      <section class="page" data-page="6" style="z-index:10"><div class="page-inner">
+        <p class="eyebrow">05 / Шире, чем мода</p><h2 class="display lg">Мода<br>повсюду.</h2><p class="lead" style="max-width:700px;margin:24px 0 8px">Одежда существует не отдельно от культуры. На моду влияют музыка, кино, искусство, субкультуры и личные истории.</p>
+        <div class="cards">
+          <div class="mini-card"><span class="n">01</span><strong>Кино</strong><span>Костюмы, герои, эпохи и визуальный язык фильмов.</span></div>
+          <div class="mini-card"><span class="n">02</span><strong>Музыка</strong><span>Музыканты, сцена и эстетики музыкальных движений.</span></div>
+          <div class="mini-card"><span class="n">03</span><strong>Эстетики</strong><span>Подборки образов, настроений и визуальных кодов.</span></div>
+        </div><p class="bodycopy" style="margin-top:28px">Inspirations помогает не просто сохранять красивые картинки, а замечать связи между культурой и модой — и формировать собственную визуальную насмотренность.</p>
+      </div><span class="page-no">06</span></section>
+      <!-- 07 WARDROBE -->
+      <section class="page" data-page="7" style="z-index:9"><div class="module-page">
+        <div class="module-visual"><img src="img/screens/05-wardrobe.png" alt="Цифровой гардероб"></div>
+        <div class="module-copy"><div class="module-no">06 / РАЗДЕЛ 03</div><h2>Гардероб</h2><p>Инструмент для работы с тем, что уже есть в гардеробе. Пользователь собирает собственную цифровую коллекцию вещей и систематизирует её.</p><ul class="feature-list"><li>Добавление вещей с фотографиями.</li><li>Категории, цвет, размер, бренд и заметки.</li><li>Фильтрация по типам одежды и аксессуаров.</li><li>Хранение пользовательских вещей в личном пространстве.</li></ul><p class="smallcaps" style="margin-top:25px">Посмотри на то, что у тебя уже есть.</p></div>
+      </div><span class="page-no">07</span></section>
+      <!-- 08 LOOK CONSTRUCTOR -->
+      <section class="page" data-page="8" style="z-index:8"><div class="module-page reverse">
+        <div class="module-visual"><img src="img/screens/06-canvas.png" alt="Конструктор образов"></div>
+        <div class="module-copy"><div class="module-no">07 / РАЗДЕЛ 04</div><h2>Конструктор<br>образов</h2><p>Пространство для экспериментов с собственными вещами. Конструктор позволяет пробовать разные сочетания и находить новые варианты комплектов.</p><ul class="feature-list"><li>Свободное размещение вещей на холсте.</li><li>Перемещение и изменение масштаба элементов.</li><li>Создание и сохранение коллажей образов.</li><li>Просмотр, редактирование и удаление готовых луков.</li></ul><p class="smallcaps" style="margin-top:25px">Экспериментируй с гардеробом.</p></div>
+      </div><span class="page-no">08</span></section>
+      <!-- 09 LOOK GALLERY -->
+      <section class="page" data-page="9" style="z-index:7"><div class="page-inner" style="padding:0">
+        <div style="padding:clamp(25px,4vw,55px) clamp(25px,5vw,68px) 20px"><p class="eyebrow">08 / Примеры образов</p><h2 class="display md">Один гардероб.<br>Много сочетаний.</h2><p class="bodycopy" style="margin-top:15px">Примеры образов, собранных в конструкторе Style ID.</p></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;height:calc(100% - 205px);min-height:0;background:#111">
+          <div style="position:relative;overflow:hidden"><img src="img/screens/07-look-1.png" alt="Образ 1" style="width:100%;height:100%;object-fit:contain;background:#151515"><span class="smallcaps" style="position:absolute;bottom:14px;left:14px;color:#eee">ОБРАЗ 01</span></div>
+          <div style="position:relative;overflow:hidden"><img src="img/screens/08-look-2.png" alt="Образ 2" style="width:100%;height:100%;object-fit:contain;background:#151515"><span class="smallcaps" style="position:absolute;bottom:14px;left:14px;color:#eee">ОБРАЗ 02</span></div>
+          <div style="position:relative;overflow:hidden"><img src="img/screens/09-look-3.png" alt="Образ 3" style="width:100%;height:100%;object-fit:contain;background:#151515"><span class="smallcaps" style="position:absolute;bottom:14px;left:14px;color:#eee">ОБРАЗ 03</span></div>
+        </div>
+      </div><span class="page-no">09</span></section>
+      <!-- 10 QUIZ -->
+      <section class="page" data-page="10" style="z-index:6"><div class="module-page">
+        <div class="module-visual"><img src="img/screens/02-quiz.png" alt="Квиз Style ID"></div>
+        <div class="module-copy"><div class="module-no">09 / ДОПОЛНИТЕЛЬНАЯ ВОЗМОЖНОСТЬ</div><h2>Квиз<br>о стиле</h2><p>Дополнительный инструмент, который помогает пользователю обратить внимание на собственные визуальные предпочтения и открыть новые направления для исследования.</p><ul class="feature-list"><li>Вопросы об образе жизни, эстетике и предпочтениях.</li><li>Система баллов для анализа ответов.</li><li>Несколько стилевых направлений в результате.</li><li>Возможность изучить предложенные эстетики подробнее.</li></ul><p class="smallcaps" style="margin-top:25px">Подсказка, а не набор правил.</p></div>
+      </div><span class="page-no">10</span></section>
+      <!-- 11 QUIZ RESULT -->
+      <section class="page" data-page="11" style="z-index:5"><div class="split">
+        <div class="split-image"><img class="quiz-result-image" src="img/screens/03-quiz-result.png" alt="Результат квиза"></div>
+        <div class="split-text"><p class="eyebrow">10 / Пример результата</p><h2 class="display md">Персональная<br>карта стиля.</h2><p class="lead" style="margin:22px 0">Результат не ограничивает пользователя одной эстетикой и не предписывает, что ему носить.</p><div class="rule"></div><p class="bodycopy">Например, профиль может включать основное направление Dark Muse, вторичное Indie Rebel и дополнительное Romantic Noir. Это отправные точки для знакомства с эстетиками — пользователь сам решает, что ему откликается.</p></div>
+      </div><span class="page-no">11</span></section>
+      <!-- 12 SAVED -->
+      <section class="page" data-page="12" style="z-index:4"><div class="module-page reverse">
+        <div class="module-visual"><img src="img/screens/11-saved.png" alt="Избранное"></div>
+        <div class="module-copy"><div class="module-no">11 / ЛИЧНОЕ ПРОСТРАНСТВО</div><h2>Избранное</h2><p>Личная коллекция материалов, к которым хочется вернуться.</p><ul class="feature-list"><li>Сохранение понравившихся статей и материалов.</li><li>Отдельная страница избранного.</li><li>Быстрый переход к исходной публикации.</li><li>Удаление материалов из коллекции.</li></ul><p class="smallcaps" style="margin-top:25px">Сохраняй то, что вдохновляет.</p></div>
+      </div><span class="page-no">12</span></section>
+      <!-- 13 DESIGN -->
+      <section class="page" data-page="13" style="z-index:3"><div class="page-inner">
+        <p class="eyebrow">12 / Визуальная концепция</p><h2 class="display lg">Визуальный<br>язык сайта</h2><p class="lead" style="margin:20px 0 4px">Визуальная система сайта построена на контрасте тёмного фона, выразительной типографики и атмосферных изображений.</p>
+        <div class="palette">
+          <div class="swatch"><div class="swatch-color" style="background:#090909"></div><label>Чёрный</label><code>#090909</code></div>
+          <div class="swatch"><div class="swatch-color" style="background:#202020"></div><label>Графит</label><code>#202020</code></div>
+          <div class="swatch"><div class="swatch-color" style="background:#454545"></div><label>Серый</label><code>#454545</code></div>
+          <div class="swatch"><div class="swatch-color" style="background:#A6A198"></div><label>Серо-бежевый</label><code>#A6A198</code></div>
+          <div class="swatch"><div class="swatch-color" style="background:#EEE9DF"></div><label>Молочный</label><code>#EEE9DF</code></div>
+        </div>
+        <div class="index-grid" style="margin-top:24px">
+          <div class="index-item"><b>Aa</b><div><strong>Журнальная типографика</strong><span>Элегантная антиква для заголовков и акцентов.</span></div></div>
+          <div class="index-item"><b>◌</b><div><strong>Атмосферные изображения</strong><span>Фотографии, текстуры и мягкие затемнения.</span></div></div>
+          <div class="index-item"><b>01</b><div><strong>Минималистичная навигация</strong><span>Лаконичные элементы и свободное пространство.</span></div></div>
+          <div class="index-item"><b>◼</b><div><strong>Монохромная палитра</strong><span>Чёрный, графит, серый и молочный.</span></div></div>
+        </div>
+      </div><span class="page-no">13</span></section>
+      <!-- 14 RESULT -->
+      <section class="page" data-page="14" style="z-index:2"><div class="split">
+        <div class="split-text"><p class="eyebrow">13 / Идея платформы</p><h2 class="display md">От изучения<br>к экспериментам.</h2><p class="lead" style="margin:22px 0">Style ID соединяет знакомство с модой и практическую работу с собственным гардеробом.</p><div class="rule"></div><p class="bodycopy">Пользователь может изучать материалы, сохранять идеи, открывать новые эстетики, систематизировать вещи и экспериментировать с образами. Все инструменты дополняют друг друга, но каждый остаётся самостоятельным способом взаимодействия с модой.</p></div>
+        <div class="split-image"><img src="img/screens/04-profile.png" alt="Страница профиля Style ID"><div class="image-caption">Изучай. Сохраняй. Создавай.</div></div>
+      </div><span class="page-no">14</span></section>
+      <!-- 15 QR / END -->
+      <section class="page final-page" data-page="15" style="z-index:1"><div class="page-inner final-inner">
+        <div class="final-top"><span>STYLE ID · ПРОСТРАНСТВО О МОДЕ</span><span>ВЫПУСК № 001 / 2026</span></div>
+        <div class="final-main">
+          <div class="final-copy"><p class="eyebrow">ТВОЯ ТОЧКА ОТСЧЁТА</p><h2 class="end-title">Найди<br>свой<br><em>стиль.</em></h2><div class="rule"></div><p class="lead">Исследуй. Вдохновляйся. Экспериментируй.</p><p class="smallcaps final-url">STYLEIDID.RU</p></div>
+          <div class="final-qr-wrap"><div class="qr-box"><img src="style-id-qr.png" alt="QR-код для перехода на сайт Style ID"></div><p class="qr-caption">ОТКРОЙ STYLE ID</p></div>
+        </div>
+        <div class="final-bottom"><span>ДМИТРИЕВА ЕВГЕНИЯ · ИСр24-1</span><span>СПАСИБО ЗА ВНИМАНИЕ</span></div>
+      </div><span class="page-no">15</span></section>
+    </div>
+  </main>
+</div>
+<script>
+(()=>{
+ const pages=[...document.querySelectorAll('.page')];
+ let current=0, busy=false;
+ function render(direction=1){
+   pages.forEach((page,i)=>{
+     page.classList.toggle('active',i===current);
+     page.setAttribute('aria-hidden',i===current?'false':'true');
+     page.style.zIndex=i===current?'20':'0';
+   });
+   document.title=`STYLE ID — ${String(current+1).padStart(2,'0')} / ${String(pages.length).padStart(2,'0')}`;
+ }
+ function go(next){
+   if(busy)return;
+   const target=Math.max(0,Math.min(pages.length-1,next));
+   if(target===current)return;
+   busy=true;current=target;render();
+   window.setTimeout(()=>busy=false,620);
+ }
+ document.addEventListener('keydown',e=>{
+   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(current+1)}
+   if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(current-1)}
+   if(e.key==='Home'){e.preventDefault();go(0)}
+   if(e.key==='End'){e.preventDefault();go(pages.length-1)}
+ });
+ render();
+})();
+</script>
+</body>
+</html>
